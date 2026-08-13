@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sude Naz'ın Kına Gecesi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+:root{
+  --wine:#170207; --wine2:#330711; --wine3:#4d0d18;
+  --gold:#b87919; --gold2:#dca83d; --gold3:#f1cf72;
+  --cream:#f8e8bd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;max-width:100%;overflow:hidden;background:#160206}
+body{font-family:"Cormorant Garamond",serif;color:var(--cream)}
+button{font:inherit}
+
+.app{position:relative;width:100%;height:100dvh;min-height:100svh;overflow:hidden;background:#170207}
+
+.page{
+  position:absolute;inset:0;width:100%;height:100%;max-width:100%;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:scale(1.025);
+  transition:opacity .7s ease,transform .85s cubic-bezier(.2,.8,.2,1),visibility .7s;
+}
+.page.active{
+  opacity:1;visibility:visible;pointer-events:auto;transform:scale(1);
+}
+
+/* ---- COVER ---- */
+.cover{
+  background:
+    radial-gradient(circle at 50% 38%,rgba(122,21,43,.55),transparent 34%),
+    linear-gradient(135deg,#100105,#420914 52%,#150206);
+}
+.cover:before{
+  content:"";position:absolute;inset:2%;
+  border:1px solid rgba(220,168,61,.8);
+  box-shadow:inset 0 0 0 3px rgba(220,168,61,.08),0 0 50px #0008;
+}
+.cover:after{
+  content:"";position:absolute;inset:4%;
+  border:1px solid rgba(220,168,61,.3);
+}
+
+/* Ottoman-style decorative corners */
+.corner{
+  position:absolute;width:clamp(110px,18vw,230px);height:clamp(110px,18vw,230px);
+  opacity:.9;z-index:1;pointer-events:none;
+}
+.corner svg{width:100%;height:100%}
+.tl{left:0;top:0}.tr{right:0;top:0;transform:scaleX(-1)}
+.bl{left:0;bottom:0;transform:scaleY(-1)}
+.br{right:0;bottom:0;transform:scale(-1)}
+
+.cover-glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px)}
+.glow-a{width:42vw;height:42vw;left:-16vw;top:-14vw;background:radial-gradient(circle,rgba(220,168,61,.16),transparent 68%)}
+.glow-b{width:48vw;height:48vw;right:-20vw;bottom:-20vw;background:radial-gradient(circle,rgba(220,168,61,.12),transparent 68%)}
+.cover-medallion{position:absolute;left:50%;top:13%;transform:translateX(-50%);z-index:2;color:#f1cf72;font-size:clamp(28px,4vw,52px);text-shadow:0 0 18px rgba(220,168,61,.35)}
+.cover-date{color:#e8c46f;font-size:clamp(14px,1.8vw,22px);letter-spacing:.25em;margin-top:6px}
+.cover-content{
+  position:relative;z-index:3;width:min(850px,88vw);
+  text-align:center;padding:clamp(25px,5vw,65px);
+}
+.ornament{
+  color:var(--gold2);font-size:clamp(28px,4vw,52px);
+  letter-spacing:.3em;margin-bottom:18px;
+}
+.small{
+  color:var(--gold3);font-size:clamp(15px,1.7vw,22px);
+  letter-spacing:.28em;text-transform:uppercase;
+}
+.cover-script{
+  font-family:"Great Vibes",cursive;color:#efbd52;
+  font-size:clamp(68px,10vw,145px);line-height:.9;
+  text-shadow:0 4px 20px #0009;margin:16px 0 8px;
+}
+.cover-title{
+  color:#f3cc70;font-size:clamp(38px,5.5vw,78px);
+  letter-spacing:.12em;text-transform:uppercase;
+  text-shadow:0 2px 15px #0009;
+}
+.rule{
+  width:min(420px,65vw);height:1px;margin:25px auto;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+}
+.cover-sub{
+  color:#f5dfac;font-size:clamp(20px,2.5vw,31px);
+  line-height:1.35;
+}
+.open{
+  margin-top:35px;padding:15px 38px;border-radius:999px;
+  border:1px solid var(--gold3);
+  background:linear-gradient(180deg,#d7a33b,#71380d);
+  color:#fff0c6;letter-spacing:.16em;font-weight:600;
+  box-shadow:0 9px 28px #0009,inset 0 1px #fff7;
+  cursor:pointer;transition:.25s;
+}
+.open:hover{transform:translateY(-2px);box-shadow:0 13px 34px #000b}
+/* Ottoman lanterns on the entrance — decorative only */
+.lantern{
+  position:absolute; z-index:3; width:clamp(105px,13vw,190px); height:clamp(260px,36vh,430px);
+  pointer-events:none; filter:drop-shadow(0 8px 18px rgba(0,0,0,.75));
+  animation:lanternSway 5s ease-in-out infinite; transform-origin:50% 0;
+}
+.lantern.left{left:clamp(8px,3vw,48px); top:clamp(8px,4vh,45px)}
+.lantern.right{right:clamp(8px,3vw,48px); top:clamp(8px,4vh,45px); animation-delay:-2.2s}
+.lantern svg{width:100%;height:100%;max-width:100%;overflow:visible}
+@keyframes lanternSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+@media(max-width:700px){
+  .lantern{width:82px;height:230px;top:2vh;opacity:.95}
+  .lantern.left{left:2px}.lantern.right{right:2px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .lantern{width:68px;height:190px;top:4px}
+}
+
+.spark{
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  background:#f5d277;box-shadow:0 0 14px 5px #e8b94c66;
+  animation:twinkle 2.8s infinite;z-index:2
+}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+
+/* ---- SECOND PAGE: original artwork, no overlay text ---- */
+.image-page{
+  background:#180207;
+  overflow:hidden;
+}
+.image-page::before{
+  content:"";
+  position:absolute;
+  inset:-35px;
+  background-image:url("kina-second-page.png");
+  background-size:cover;
+  background-position:center center;
+  filter:blur(18px) brightness(.48) saturate(1.15);
+  transform:scale(1.08);
+  opacity:.95;
+}
+.image-page::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(20,0,5,.28),transparent 22%,transparent 78%,rgba(20,0,5,.28));
+}
+.image-page img{
+  position:relative;
+  z-index:2;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:100dvh;
+  object-fit:cover;
+  object-position:center center;
+}
+@media (orientation: landscape) and (min-width: 701px){
+  .image-page img{object-position:center 46%;}
+}
+@media (max-width: 700px){
+  .image-page img{object-position:center center;}
+}
+.image-next{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  bottom:3.5%;
+  transform:translateX(-50%);
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  border:1px solid #d6a63a;
+  background:rgba(45,0,8,.94);
+  color:#f6c75b;
+  font-size:34px;
+  line-height:1;
+  box-shadow:0 8px 25px #0008,inset 0 0 0 2px #d6a63a33;
+  cursor:pointer;
+  transition:.25s;
+}
+.image-next:hover{
+  transform:translateX(-50%) scale(1.06);
+}
+
+/* ---- FINAL PAGE ---- */
+.final{
+  background:
+    radial-gradient(circle at 50% 35%,#5c111f66,transparent 35%),
+    linear-gradient(135deg,#160207,#3d0912 52%,#160207);
+}
+.final:before{
+  content:"";position:absolute;inset:2%;
+  border:1px solid #dca83d;
+  box-shadow:inset 0 0 0 3px #dca83d12,0 0 45px #0008;
+}
+.final:after{
+  content:"";position:absolute;inset:4%;
+  border:1px solid #dca83d44;
+}
+.final-content{
+  position:relative;z-index:3;width:min(900px,88vw);
+  text-align:center;padding:clamp(24px,4vw,55px);
+}
+.final-kicker{font-size:clamp(15px,1.7vw,22px);letter-spacing:.3em;color:var(--gold3);text-transform:uppercase}
+.final-title{
+  font-family:"Great Vibes",cursive;color:#efbd52;
+  font-size:clamp(60px,8vw,110px);line-height:.9;margin:10px 0 18px
+}
+.final-heading{
+  color:#f3cc70;font-size:clamp(34px,5vw,68px);
+  letter-spacing:.12em;text-transform:uppercase
+}
+.info{
+  margin:28px auto 25px;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #dca83d66;border-bottom:1px solid #dca83d44;
+}
+.box{padding:18px 12px}
+.icon{font-size:28px;color:#efc75f;margin-bottom:5px}
+.label{font-size:13px;letter-spacing:.22em;color:#d9aa45;text-transform:uppercase}
+.value{font-size:clamp(19px,2.3vw,29px);color:#fff0c7;margin-top:7px;line-height:1.2}
+.message{font-size:clamp(21px,2.7vw,34px);line-height:1.35;color:#f5dfae}
+.back{
+  margin-top:32px;padding:13px 30px;border-radius:999px;
+  border:1px solid var(--gold3);
+  background:linear-gradient(180deg,#d09a31,#70370d);
+  color:#fff1ca;letter-spacing:.15em;cursor:pointer;
+  box-shadow:0 8px 25px #0008
+}
+@media(max-width:700px){
+  .cover-content{width:92vw;padding:20px}
+  .corner{width:105px;height:105px}
+  .info{grid-template-columns:1fr;gap:0;margin:18px auto 22px}
+  .box{padding:8px}
+  .final-content{width:92vw;padding:20px}
+  .image-next{width:68px;height:68px}
+}
+
+/* Kına / Ottoman decorative details on the entrance */
+.kina-ornament{
+  position:absolute;z-index:2;pointer-events:none;
+  color:#dca83d;filter:drop-shadow(0 4px 10px #0008);
+}
+.kina-ornament svg{display:block;width:100%;height:100%}
+.kina-corner{width:clamp(150px,22vw,300px);height:clamp(150px,22vw,300px)}
+.kina-corner.left{left:-8px;top:3%}
+.kina-corner.right{right:-8px;top:3%;transform:scaleX(-1)}
+.kina-bottom-left{left:-12px;bottom:-10px;width:clamp(180px,25vw,330px);height:clamp(160px,23vw,300px)}
+.kina-flower{
+  position:absolute;right:4%;bottom:6%;z-index:2;
+  width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);
+  pointer-events:none;opacity:.9;
+}
+.kina-flower svg{width:100%;height:100%}
+@media(max-width:700px){
+  .kina-corner{width:125px;height:125px}
+  .kina-flower{right:2%;bottom:4%;width:90px;height:90px}
+}
+
+</style>
+
+<style>
+html, body {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.app {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+.page {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .cover-content,
+  .final-content {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16vw;
+    padding-right: 16vw;
+  }
+  .cover-script {
+    font-size: clamp(58px, 17vw, 92px);
+  }
+  .cover-title {
+    font-size: clamp(28px, 8vw, 46px);
+    letter-spacing: .08em;
+  }
+  .open {
+    max-width: 88%;
+    padding: 13px 22px;
+    font-size: 14px;
+  }
+  .image-page img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .image-next {
+    width: 60px;
+    height: 60px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    font-size: 28px;
+  }
+  .final-heading {
+    font-size: clamp(28px, 8vw, 44px);
+    line-height: 1.05;
+  }
+  .info {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .value {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  .cover-content {
+    padding: 8vh 18vw;
+  }
+  .cover-script {
+    font-size: clamp(48px, 11vw, 78px);
+  }
+  .cover-title {
+    font-size: clamp(25px, 6vw, 40px);
+  }
+  .open {
+    margin-top: 16px;
+  }
+}
+</style>
+
+
+<style>
+/* FINAL PAGE MOBILE FIT FIX */
+@media (max-width: 700px) {
+  .final {
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .final-content {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 34px);
+    padding: 18px 22px 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .final-kicker {
+    font-size: clamp(12px, 3.4vw, 17px);
+    margin-bottom: 2px;
+  }
+
+  .final-title {
+    font-size: clamp(48px, 14vw, 76px);
+    margin: 2px 0 7px;
+    line-height: .82;
+  }
+
+  .final-heading {
+    font-size: clamp(24px, 7vw, 39px);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .info {
+    grid-template-columns: 1fr;
+    margin: 10px 0 10px;
+    border-top: 1px solid #dca83d55;
+    border-bottom: 1px solid #dca83d33;
+  }
+
+  .box {
+    padding: 6px 8px;
+  }
+
+  .icon {
+    display: inline-block;
+    font-size: 17px;
+    margin: 0 5px 0 0;
+  }
+
+  .label {
+    display: inline;
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+
+  .value {
+    display: inline;
+    font-size: clamp(15px, 4.1vw, 20px);
+    line-height: 1.12;
+    margin-left: 4px;
+  }
+
+  .message {
+    font-size: clamp(16px, 4.4vw, 22px);
+    line-height: 1.18;
+    margin-top: 3px;
+  }
+
+  .back {
+    margin-top: 12px;
+    padding: 9px 22px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 700px) {
+  .final-content {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .final-title {
+    font-size: clamp(42px, 12vw, 62px);
+  }
+
+  .info {
+    margin-top: 6px;
+    margin-bottom: 7px;
+  }
+
+  .box {
+    padding: 4px 6px;
+  }
+
+  .message {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+
+  .back {
+    margin-top: 7px;
+    padding: 7px 19px;
+  }
+}
+</style>
+
+
+<style>
+/* FINAL PAGE MOBILE CLEAN FIT */
+@media (max-width:700px){
+  .final-content{
+    width:100%;
+    height:100dvh;
+    max-height:100dvh;
+    box-sizing:border-box;
+    padding:55px 18px 35px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .final-kicker{
+    font-size:14px;
+    margin-bottom:0;
+    line-height:1;
+  }
+
+  .final-title{
+    font-size:62px;
+    line-height:.85;
+    margin:8px 0 12px;
+  }
+
+  .final-heading{
+    font-size:28px;
+    line-height:1.15;
+    letter-spacing:.08em;
+    margin:0 auto;
+    max-width:95%;
+  }
+
+  .info{
+    display:flex;
+    flex-direction:column;
+    margin:15px auto;
+    width:100%;
+  }
+
+  .box{
+    padding:5px 0;
+  }
+
+  .icon{
+    display:inline;
+    font-size:18px;
+    margin-right:5px;
+  }
+
+  .label{
+    display:inline;
+    font-size:11px;
+  }
+
+  .value{
+    font-size:17px;
+    line-height:1.15;
+    margin-top:2px;
+  }
+
+  .message{
+    font-size:17px;
+    line-height:1.25;
+    margin-top:8px;
+  }
+
+  .back{
+    margin:12px auto 0;
+    padding:10px 28px;
+    font-size:13px;
+  }
+}
+
+@media(max-height:750px) and (max-width:700px){
+  .final-content{
+    padding-top:25px;
+    padding-bottom:20px;
+  }
+  .final-title{
+    font-size:52px;
+  }
+  .final-heading{
+    font-size:23px;
+  }
+  .box{
+    padding:3px 0;
+  }
+  .message{
+    font-size:15px;
+  }
+}
+</style>
+
+
+<style>
+/* ===== ANIMATIONS ONLY — NO SIZE / RESPONSIVE CHANGES ===== */
+.page{
+  will-change:opacity,transform;
+  transition:
+    opacity .55s cubic-bezier(.22,.61,.36,1),
+    transform .75s cubic-bezier(.22,.61,.36,1),
+    visibility .55s;
+}
+
+.page.transition-in{
+  animation:pageEnter .85s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes pageEnter{
+  0%{opacity:0;transform:scale(1.025) translateY(12px);filter:brightness(.78)}
+  55%{opacity:1;filter:brightness(1.06)}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:brightness(1)}
+}
+
+.cover.transition-in .cover-content{
+  animation:coverReveal .8s cubic-bezier(.16,1,.3,1) .08s both;
+}
+@keyframes coverReveal{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.image-page.transition-in img{
+  animation:artReveal .9s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes artReveal{
+  from{opacity:0;transform:scale(1.035);filter:brightness(.7)}
+  to{opacity:1;transform:scale(1);filter:brightness(1)}
+}
+
+.final.transition-in .final-content > *{
+  animation:detailRise .6s cubic-bezier(.16,1,.3,1) both;
+}
+.final.transition-in .final-kicker{animation-delay:.08s}
+.final.transition-in .final-title{animation-delay:.14s}
+.final.transition-in .final-heading{animation-delay:.20s}
+.final.transition-in .info{animation-delay:.27s}
+.final.transition-in .message{animation-delay:.36s}
+.final.transition-in .back{animation-delay:.45s}
+
+@keyframes detailRise{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.open,.image-next,.back{
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+
+.open:hover,.back:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.image-next:hover{
+  transform:translateX(-50%) scale(1.06);
+}
+
+.open:active,.back:active{
+  transform:translateY(1px) scale(.97);
+}
+
+.image-next:active{
+  transform:translateX(-50%) translateY(1px) scale(.96);
+}
+
+.open::after,.back::after{
+  content:"";
+  position:absolute;
+  top:-70%;
+  left:-80%;
+  width:38%;
+  height:240%;
+  background:linear-gradient(105deg,transparent,rgba(255,245,200,.48),transparent);
+  transform:rotate(18deg);
+  animation:buttonShine 4.8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes buttonShine{
+  0%,58%{left:-80%}
+  78%,100%{left:140%}
+}
+
+.image-next::before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(241,207,114,.28);
+  border-radius:50%;
+  animation:arrowRing 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes arrowRing{
+  0%,100%{opacity:.2;transform:scale(.92)}
+  50%{opacity:.9;transform:scale(1.05)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .page,.page *,.open,.image-next,.back{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. GİRİŞ -->
+  <section class="page cover active" id="p1">
+    <div class="cover-glow glow-a"></div>
+    <div class="cover-glow glow-b"></div>
+
+    <div class="lantern left" aria-hidden="true">
+      <svg viewBox="0 0 160 420">
+        <defs><linearGradient id="lg1" x1="0" x2="1"><stop offset="0" stop-color="#7c470e"/><stop offset=".5" stop-color="#f1c85f"/><stop offset="1" stop-color="#8a4b0d"/></linearGradient></defs>
+        <path d="M80 0v45" stroke="#dca83d" stroke-width="3"/><path d="M65 43h30l-5 16H70z" fill="url(#lg1)" stroke="#f1cf72"/>
+        <path d="M42 72Q80 50 118 72l-8 22H50z" fill="#3a0710" stroke="url(#lg1)" stroke-width="4"/>
+        <path d="M45 92h70l-8 210H53z" fill="#25050a" stroke="url(#lg1)" stroke-width="4"/>
+        <path d="M58 105h44v180H58z" fill="#5b2b0b" opacity=".55" stroke="#dca83d"/>
+        <path d="M80 120c-17 25-17 60 0 78 17-18 17-53 0-78z" fill="#ffd86a" opacity=".95"/>
+        <path d="M80 128c-9 18-9 39 0 52 9-13 9-34 0-52z" fill="#fff3b0" opacity=".9"/>
+        <path d="M45 300l-13 24h96l-13-24z" fill="url(#lg1)" stroke="#f1cf72" stroke-width="2"/>
+        <path d="M50 325l10 25h40l10-25" fill="#31060c" stroke="#dca83d" stroke-width="3"/>
+        <path d="M52 350h56" stroke="#f1cf72" stroke-width="4"/>
+        <path d="M54 78h52M55 292h50" stroke="#f7d77d" stroke-width="2"/>
+        <circle cx="80" cy="208" r="5" fill="#f1cf72"/>
+      </svg>
+    </div>
+    <div class="lantern right" aria-hidden="true">
+      <svg viewBox="0 0 160 420">
+        <defs><linearGradient id="lg2" x1="0" x2="1"><stop offset="0" stop-color="#7c470e"/><stop offset=".5" stop-color="#f1c85f"/><stop offset="1" stop-color="#8a4b0d"/></linearGradient></defs>
+        <path d="M80 0v45" stroke="#dca83d" stroke-width="3"/><path d="M65 43h30l-5 16H70z" fill="url(#lg2)" stroke="#f1cf72"/>
+        <path d="M42 72Q80 50 118 72l-8 22H50z" fill="#3a0710" stroke="url(#lg2)" stroke-width="4"/>
+        <path d="M45 92h70l-8 210H53z" fill="#25050a" stroke="url(#lg2)" stroke-width="4"/>
+        <path d="M58 105h44v180H58z" fill="#5b2b0b" opacity=".55" stroke="#dca83d"/>
+        <path d="M80 120c-17 25-17 60 0 78 17-18 17-53 0-78z" fill="#ffd86a" opacity=".95"/>
+        <path d="M80 128c-9 18-9 39 0 52 9-13 9-34 0-52z" fill="#fff3b0" opacity=".9"/>
+        <path d="M45 300l-13 24h96l-13-24z" fill="url(#lg2)" stroke="#f1cf72" stroke-width="2"/>
+        <path d="M50 325l10 25h40l10-25" fill="#31060c" stroke="#dca83d" stroke-width="3"/>
+        <path d="M52 350h56" stroke="#f1cf72" stroke-width="4"/>
+        <path d="M54 78h52M55 292h50" stroke="#f7d77d" stroke-width="2"/>
+        <circle cx="80" cy="208" r="5" fill="#f1cf72"/>
+      </svg>
+    </div>
+    <!-- Ottoman-inspired entrance ornaments -->
+    <div class="kina-ornament kina-corner left">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <path d="M12 250C25 145 72 63 180 20C207 9 232 7 253 10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M38 224C62 157 105 100 181 64" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M77 170c-25-18-47-8-55 12 23 4 42-1 55-12z"/>
+          <path d="M101 139c-22-15-42-5-48 13 21 2 37-3 48-13z"/>
+          <path d="M127 109c-18-12-35-3-40 13 18 1 31-4 40-13z"/>
+          <path d="M152 82c-16-8-29 0-33 12 15 1 27-3 33-12z"/>
+          <path d="M72 201c10-21 25-34 47-42"/>
+        </g>
+        <path d="M188 30c20 16 29 35 27 55-20-5-31-22-27-55z" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="cover-medallion" aria-hidden="true">✦</div>
+    <div class="cover-content">
+      <div class="ornament">✦</div>
+      <div class="small">BİR GELENEKTİR KINA</div>
+      <div class="cover-script">Sude Naz'ın</div>
+      <div class="cover-title">KINA GECESİ</div>
+      <div class="rule"></div>
+      <div class="cover-date">22 AĞUSTOS 2026&nbsp; • &nbsp;CUMARTESİ</div>
+      <button class="open" onclick="go(1)">DAVETİYEMİ AÇ&nbsp;&nbsp; →</button>
+    </div>
+
+    <div class="kina-ornament kina-corner right">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <path d="M12 250C25 145 72 63 180 20C207 9 232 7 253 10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M38 224C62 157 105 100 181 64" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M77 170c-25-18-47-8-55 12 23 4 42-1 55-12z"/>
+          <path d="M101 139c-22-15-42-5-48 13 21 2 37-3 48-13z"/>
+          <path d="M127 109c-18-12-35-3-40 13 18 1 31-4 40-13z"/>
+          <path d="M152 82c-16-8-29 0-33 12 15 1 27-3 33-12z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. KULLANICININ GÖNDERDİĞİ OSMANLI TASARIMI -->
+  <section class="page image-page" id="p2">
+    <div class="art-frame">
+      <img src="kina-second-page.png" alt="Sude Naz'ın Kına Gecesi">
+    </div>
+    <button class="image-next" onclick="go(2)" aria-label="İleri">→</button>
+  </section>
+
+  <!-- 3. BİLGİLER -->
+  <section class="page final" id="p3">
+    <div class="corner tl"><svg viewBox="0 0 220 220"><path d="M5 210C12 112 48 43 127 10c28-12 56-10 88-6M25 193c25-63 63-108 125-140" fill="none" stroke="#dca83d" stroke-width="2"/><path d="M55 151c-25-12-42-2-50 15 21 2 38-3 50-15zm30-36c-20-8-35 1-41 15 17-1 31-6 41-15zm31-31c-16-3-28 6-33 18 15-2 27-8 33-18z" fill="none" stroke="#dca83d" stroke-width="1.7"/></svg></div>
+    <div class="corner tr"><svg viewBox="0 0 220 220"><path d="M5 210C12 112 48 43 127 10c28-12 56-10 88-6M25 193c25-63 63-108 125-140" fill="none" stroke="#dca83d" stroke-width="2"/><path d="M55 151c-25-12-42-2-50 15 21 2 38-3 50-15zm30-36c-20-8-35 1-41 15 17-1 31-6 41-15zm31-31c-16-3-28 6-33 18 15-2 27-8 33-18z" fill="none" stroke="#dca83d" stroke-width="1.7"/></svg></div>
+    <div class="corner bl"><svg viewBox="0 0 220 220"><path d="M5 210C12 112 48 43 127 10c28-12 56-10 88-6M25 193c25-63 63-108 125-140" fill="none" stroke="#dca83d" stroke-width="2"/><path d="M55 151c-25-12-42-2-50 15 21 2 38-3 50-15zm30-36c-20-8-35 1-41 15 17-1 31-6 41-15zm31-31c-16-3-28 6-33 18 15-2 27-8 33-18z" fill="none" stroke="#dca83d" stroke-width="1.7"/></svg></div>
+    <div class="corner br"><svg viewBox="0 0 220 220"><path d="M5 210C12 112 48 43 127 10c28-12 56-10 88-6M25 193c25-63 63-108 125-140" fill="none" stroke="#dca83d" stroke-width="2"/><path d="M55 151c-25-12-42-2-50 15 21 2 38-3 50-15zm30-36c-20-8-35 1-41 15 17-1 31-6 41-15zm31-31c-16-3-28 6-33 18 15-2 27-8 33-18z" fill="none" stroke="#dca83d" stroke-width="1.7"/></svg></div>
+
+    <div class="final-content">
+      <div class="final-kicker">Sude Naz'ın</div>
+      <div class="final-title">Kına Gecesi</div>
+      <div class="final-heading">Kına Gecemize Davetlisiniz</div>
+
+      <div class="info">
+        <div class="box">
+          <div class="icon">♛</div>
+          <div class="label">Tarih</div>
+          <div class="value">22 Ağustos 2026<br>Cumartesi</div>
+        </div>
+        <div class="box">
+          <div class="icon">◷</div>
+          <div class="label">Saat</div>
+          <div class="value">19.00</div>
+        </div>
+        <div class="box">
+          <div class="icon">⌖</div>
+          <div class="label">Adres</div>
+          <div class="value">Altınkale Mahallesi 4038. Sokak, No: 6<br>Döşemealtı / Antalya</div>
+        </div>
+      </div>
+
+      <div class="message">
+        Bu özel ve anlamlı gecemizde,<br>
+        siz değerli dostlarımızı aramızda görmekten<br>
+        mutluluk duyarız.
+      </div>
+      <button class="back" onclick="go(0)">↶&nbsp;&nbsp; BAŞA DÖN</button>
+    </div>
+  </section>
+</div>
+
+<script>
+let current = 0;
+const pages = [...document.querySelectorAll('.page')];
+
+let isTransitioning = false;
+
+function go(n){
+  if(n < 0 || n >= pages.length || n === current || isTransitioning) return;
+
+  isTransitioning = true;
+  const oldPage = pages[current];
+  const newPage = pages[n];
+
+  newPage.classList.remove('transition-in');
+  void newPage.offsetWidth;
+
+  oldPage.classList.remove('active');
+  current = n;
+  newPage.classList.add('active', 'transition-in');
+
+  window.setTimeout(() => {
+    newPage.classList.remove('transition-in');
+    isTransitioning = false;
+  }, 900);
+}
+</script>
+</body>
+</html>
